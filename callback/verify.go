@@ -1,0 +1,26 @@
+package callback
+
+import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"net/http"
+	"time"
+)
+
+// ErrBadSignature: chữ ký callback không khớp secret dùng chung với ngân hàng Y.
+var ErrBadSignature = errors.New("chữ ký callback không hợp lệ")
+
+// Verify kiểm tra header X-Signature = hex(HMAC-SHA256(secret, X-Timestamp + "." + body)).
+func Verify(r *http.Request, body, secret []byte, now time.Time) error {
+	ts := r.Header.Get("X-Timestamp")
+	mac := hmac.New(sha256.New, secret)
+	mac.Write([]byte(ts + "."))
+	mac.Write(body)
+	want := hex.EncodeToString(mac.Sum(nil))
+	if !hmac.Equal([]byte(want), []byte(r.Header.Get("X-Signature"))) {
+		return ErrBadSignature
+	}
+	return nil
+}
