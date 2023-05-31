@@ -1,0 +1,41 @@
+package topup
+
+import (
+	"context"
+	"errors"
+	"time"
+)
+
+// Channels là các ngân hàng đang nhận nạp tiền.
+var Channels = map[string]bool{"bank_x": true}
+
+// ErrChannel: kênh nạp chưa mở.
+var ErrChannel = errors.New("kênh nạp không hỗ trợ")
+
+// Order là một lệnh nạp tiền vào ví.
+type Order struct {
+	ID       string    `json:"id"`
+	WalletID string    `json:"wallet_id"`
+	Amount   int64     `json:"amount"`
+	Channel  string    `json:"channel"`
+	Status   string    `json:"status"` // pending, success, failed
+	Created  time.Time `json:"created"`
+}
+
+// Bank là phần client ngân hàng mà service cần.
+type Bank interface {
+	Debit(ctx context.Context, o Order) error
+}
+
+// Create kiểm tra kênh rồi gọi ngân hàng trừ tiền tài khoản liên kết; kết quả cuối về qua callback.
+func Create(ctx context.Context, bank Bank, o Order) (Order, error) {
+	if !Channels[o.Channel] {
+		return o, ErrChannel
+	}
+	o.Status = "pending"
+	if err := bank.Debit(ctx, o); err != nil {
+		o.Status = "failed"
+		return o, err
+	}
+	return o, nil
+}
