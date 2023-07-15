@@ -42,3 +42,7 @@ func (b *BankY) Debit(ctx context.Context, o Order) error {
 	}
 	return nil
 }
+
+
+// == ghi chú thay đổi ==
+// - Nạp tiền: kiểm tra số tiền dương
