@@ -40,3 +40,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusAccepted)
 	_ = json.NewEncoder(w).Encode(o)
 }
+
+
+// == ghi chú thay đổi ==
+// - Đặt timeout cho client ngân hàng Y
