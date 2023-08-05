@@ -1,0 +1,54 @@
+package callback
+
+import (
+	"encoding/json"
+	"io"
+	"net/http"
+	"time"
+)
+
+// Wallet là phần ví mà callback cần để cộng tiền.
+type Wallet interface {
+	Credit(walletID string, amount int64, ref string) error
+}
+
+// Payload là body callback ngân hàng Y gửi về.
+type Payload struct {
+	OrderID  string `json:"order_id"`
+	WalletID string `json:"wallet_id"`
+	Amount   int64  `json:"amount"`
+	BankRef  string `json:"bank_ref"`
+	Status   string `json:"status"` // success | failed
+}
+
+// Handler nhận callback kết quả nạp tiền từ ngân hàng Y.
+type Handler struct {
+	Wallet Wallet
+	Waiter *Waiter
+	Secret []byte
+}
+
+func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	body, err := io.ReadAll(io.LimitReader(r.Body, 64<<10))
+	if err != nil {
+		http.Error(w, "không đọc được body", http.StatusBadRequest)
+		return
+	}
+	if err := Verify(r, body, h.Secret, time.Now()); err != nil {
+		http.Error(w, err.Error(), http.StatusUnauthorized)
+		return
+	}
+	var p Payload
+	if err := json.Unmarshal(body, &p); err != nil {
+		http.Error(w, "payload không hợp lệ", http.StatusBadRequest)
+		return
+	}
+	if p.Status == "success" {
+		if err := h.Wallet.Credit(p.WalletID, p.Amount, p.BankRef); err != nil {
+			http.Error(w, "cộng tiền thất bại", http.StatusInternalServerError)
+			return
+		}
+	}
+	h.Waiter.Deliver(Result{OrderID: p.OrderID, OK: p.Status == "success", BankRef: p.BankRef})
+	w.WriteHeader(http.StatusOK)
+}
