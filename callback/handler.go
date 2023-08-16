@@ -52,3 +52,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	h.Waiter.Deliver(Result{OrderID: p.OrderID, OK: p.Status == "success", BankRef: p.BankRef})
 	w.WriteHeader(http.StatusOK)
 }
+
+
+// == ghi chú thay đổi ==
+// - Callback: trả 401 khi sai chữ ký
