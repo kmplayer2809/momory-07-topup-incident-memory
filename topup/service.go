@@ -7,7 +7,7 @@ import (
 )
 
 // Channels là các ngân hàng đang nhận nạp tiền.
-var Channels = map[string]bool{"bank_x": true}
+var Channels = map[string]bool{"bank_x": true, "bank_y": true}
 
 // ErrChannel: kênh nạp chưa mở.
 var ErrChannel = errors.New("kênh nạp không hỗ trợ")
