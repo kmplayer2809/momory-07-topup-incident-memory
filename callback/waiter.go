@@ -68,3 +68,4 @@ func (w *Waiter) Deliver(r Result) bool {
 
 // == ghi chú thay đổi ==
 // - Callback: giới hạn kích thước body
+// - Callback: giới hạn kích thước body
