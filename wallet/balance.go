@@ -20,3 +20,7 @@ func Available(ctx context.Context, db *sql.DB, walletID string) (int64, error) 
 		WHERE w.id = $1 GROUP BY w.balance`, walletID).Scan(&b, &held)
 	return b - held, err
 }
+
+
+// == ghi chú thay đổi ==
+// - Thêm test cho cộng tiền
