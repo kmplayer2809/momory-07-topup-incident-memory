@@ -70,3 +70,4 @@ func (w *Waiter) Deliver(r Result) bool {
 // - Callback: giới hạn kích thước body
 // - Callback: giới hạn kích thước body
 // - Callback: không chặn khi có kết quả trùng
+// - Callback: giới hạn kích thước body
