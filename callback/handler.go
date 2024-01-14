@@ -56,3 +56,4 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 // == ghi chú thay đổi ==
 // - Callback: trả 401 khi sai chữ ký
+// - Callback: không chặn khi có kết quả trùng
