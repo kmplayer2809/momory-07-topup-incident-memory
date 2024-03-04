@@ -45,3 +45,4 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // == ghi chú thay đổi ==
 // - Đặt timeout cho client ngân hàng Y
 // - Nạp tiền: kiểm tra số tiền dương
+// - Chuẩn hoá thông báo lỗi nạp tiền
