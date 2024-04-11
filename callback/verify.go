@@ -37,3 +37,4 @@ func Verify(r *http.Request, body, secret []byte, now time.Time) error {
 // == ghi chú thay đổi ==
 // - Thêm metric số callback trễ
 // - Thêm metric số callback trễ
+// - Thêm metric số callback trễ
