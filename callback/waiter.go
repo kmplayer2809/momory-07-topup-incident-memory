@@ -7,8 +7,9 @@ import (
 	"time"
 )
 
-// callbackTimeout: thời gian chờ ngân hàng gửi callback kết quả cho một lệnh nạp.
-const callbackTimeout = 120 * time.Second
+// callbackTimeout: thời gian chờ callback của một lệnh nạp; LoadBreakers ghi đè bằng
+// callback_timeout_seconds trong callback/breaker.ini.
+var callbackTimeout = 15 * time.Second
 
 // ErrNoCallback: hết callbackTimeout mà ngân hàng chưa gửi kết quả.
 var ErrNoCallback = errors.New("không nhận được callback từ ngân hàng")
