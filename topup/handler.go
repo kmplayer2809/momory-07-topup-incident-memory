@@ -32,6 +32,9 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, ErrChannel):
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
+	case errors.Is(err, ErrBankDown):
+		http.Error(w, err.Error(), http.StatusServiceUnavailable)
+		return
 	case err != nil:
 		http.Error(w, "ngân hàng chưa nhận lệnh nạp, vui lòng thử lại", http.StatusBadGateway)
 		return
