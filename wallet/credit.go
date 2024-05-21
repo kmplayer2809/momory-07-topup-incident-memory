@@ -27,3 +27,4 @@ func Credit(ctx context.Context, db *sql.DB, walletID string, amount int64, ref 
 // - Thêm số dư khả dụng trừ phần tạm giữ
 // - Ví: giới hạn số dòng lịch sử
 // - Sửa thứ tự lịch sử ví theo thời gian
+// - Thêm test cho cộng tiền
