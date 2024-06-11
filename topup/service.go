@@ -61,3 +61,4 @@ func Create(ctx context.Context, bank Bank, o Order) (Order, error) {
 // - Thêm metric thời gian gọi ngân hàng Y
 // - Log mã lệnh khi ngân hàng Y từ chối
 // - Log mã lệnh khi ngân hàng Y từ chối
+// - Thêm metric thời gian gọi ngân hàng Y
