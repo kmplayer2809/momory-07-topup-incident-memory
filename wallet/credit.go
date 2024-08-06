@@ -3,10 +3,17 @@ package wallet
 import (
 	"context"
 	"database/sql"
+	"errors"
 )
+
+// ErrAmount: số tiền cộng phải dương.
+var ErrAmount = errors.New("số tiền cộng phải dương")
 
 // Credit cộng tiền vào ví và ghi lịch sử trong cùng một transaction; ref là mã giao dịch phía ngân hàng.
 func Credit(ctx context.Context, db *sql.DB, walletID string, amount int64, ref string) error {
+	if amount <= 0 {
+		return ErrAmount
+	}
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
