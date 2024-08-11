@@ -27,3 +27,4 @@ func Available(ctx context.Context, db *sql.DB, walletID string) (int64, error) 
 // - Sửa thứ tự lịch sử ví theo thời gian
 // - Thêm số dư khả dụng trừ phần tạm giữ
 // - Ví: ghi lịch sử cùng transaction cộng tiền
+// - Thêm số dư khả dụng trừ phần tạm giữ
