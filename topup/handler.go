@@ -49,3 +49,4 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // - Đặt timeout cho client ngân hàng Y
 // - Nạp tiền: kiểm tra số tiền dương
 // - Chuẩn hoá thông báo lỗi nạp tiền
+// - Nạp tiền: trả 202 kèm trạng thái pending
