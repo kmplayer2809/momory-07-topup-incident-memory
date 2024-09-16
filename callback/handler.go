@@ -60,3 +60,4 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // - Callback: không chặn khi có kết quả trùng
 // - Log bank_ref khi nhận callback
 // - Callback: giới hạn kích thước body
+// - Callback: trả 401 khi sai chữ ký
