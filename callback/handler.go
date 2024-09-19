@@ -12,6 +12,12 @@ type Wallet interface {
 	Credit(walletID string, amount int64, ref string) error
 }
 
+// Idempotency chạy fn đúng một lần cho mỗi khoá; bản trùng trả nil mà không chạy lại.
+// Bản Postgres ghi khoá vào bảng topup_callbacks (unique bank_ref) trong cùng transaction với fn.
+type Idempotency interface {
+	Do(key string, fn func() error) error
+}
+
 // Payload là body callback ngân hàng Y gửi về.
 type Payload struct {
 	OrderID  string `json:"order_id"`
@@ -26,6 +32,7 @@ type Handler struct {
 	Wallet Wallet
 	Waiter *Waiter
 	Secret []byte
+	Once   Idempotency
 }
 
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -44,7 +51,10 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if p.Status == "success" {
-		if err := h.Wallet.Credit(p.WalletID, p.Amount, p.BankRef); err != nil {
+		// Ngân hàng Y gửi lại callback khi không nhận được 200 trong 5 giây:
+		// mỗi bank_ref chỉ cộng tiền một lần (INC-2024-048).
+		credit := func() error { return h.Wallet.Credit(p.WalletID, p.Amount, p.BankRef) }
+		if err := h.Once.Do(p.BankRef, credit); err != nil {
 			http.Error(w, "cộng tiền thất bại", http.StatusInternalServerError)
 			return
 		}
