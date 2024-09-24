@@ -39,3 +39,4 @@ func Verify(r *http.Request, body, secret []byte, now time.Time) error {
 // - Thêm metric số callback trễ
 // - Thêm metric số callback trễ
 // - Callback: không chặn khi có kết quả trùng
+// - Log bank_ref khi nhận callback
