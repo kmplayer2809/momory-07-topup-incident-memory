@@ -63,3 +63,4 @@ func Create(ctx context.Context, bank Bank, o Order) (Order, error) {
 // - Log mã lệnh khi ngân hàng Y từ chối
 // - Thêm metric thời gian gọi ngân hàng Y
 // - Chuẩn hoá thông báo lỗi nạp tiền
+// - Nạp tiền: kiểm tra số tiền dương
