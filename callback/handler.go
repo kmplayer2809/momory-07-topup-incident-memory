@@ -73,3 +73,4 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // - Callback: trả 401 khi sai chữ ký
 // - Callback: trả 401 khi sai chữ ký
 // - Thêm metric số callback trễ
+// - Callback: trả 401 khi sai chữ ký
