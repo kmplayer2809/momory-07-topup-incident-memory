@@ -50,3 +50,4 @@ func (b *BankY) Debit(ctx context.Context, o Order) error {
 // - Nạp tiền: trả 202 kèm trạng thái pending
 // - Chuẩn hoá thông báo lỗi nạp tiền
 // - Thêm metric thời gian gọi ngân hàng Y
+// - Nạp tiền: trả 202 kèm trạng thái pending
